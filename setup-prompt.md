@@ -35,7 +35,7 @@ environment. You are running inside the VM as a regular user with passwordless
 ### Command-line tools
 
 - From Ubuntu: `build-essential`, `curl`, `fd-find`, `fzf`, `git`, `jq`,
-  `ripgrep`, `rsync`, `tmux`, `unzip`, `zip`, `zsh`.
+  `ripgrep`, `rsync`, `unzip`, `zip`, `zsh`.
 - `fd` works as a command. Ubuntu installs it as `fdfind`.
 - GitHub CLI (`gh`) from GitHub's official apt repository, because Ubuntu's
   version is old.
@@ -60,7 +60,6 @@ environment. You are running inside the VM as a regular user with passwordless
   completion, a simple prompt with the Git branch, `mise`, and `fzf`.
 - `opencode`, `mise`, `uv`, and `node` all work in a new `zsh` login shell.
   OpenCode is already installed in `~/.opencode/bin`.
-- `~/.tmux.conf` turns on mouse support, true color, and a long scrollback.
 - Do not set `TERM` in any shell config.
 
 ### Git
@@ -74,7 +73,7 @@ Run every check and record the real output. Use a new `zsh` login shell, so you
 test what the user will get.
 
 1. Print the version of `git`, `gh`, `mise`, `node`, `uv`, `docker`,
-   `docker compose`, `docker buildx`, `opencode`, `tmux`, `rg`, `fd`, `fzf`,
+   `docker compose`, `docker buildx`, `opencode`, `rg`, `fd`, `fzf`,
    and `jq`.
 2. Run `sudo docker run --rm hello-world`. Your session does not have the new
    group yet, so `sudo` is expected here.
