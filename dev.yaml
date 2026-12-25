@@ -1,0 +1,24 @@
+# General development VM for an Apple Silicon Mac. See README.md for setup.
+minimumLimaVersion: 2.3.0
+vmType: vz
+
+base: template:_images/ubuntu-26.04
+
+cpus: 4
+memory: 6GiB
+disk: 100GiB
+
+# The only host folder the VM can see. Projects stay on the VM disk in ~/dev.
+mounts:
+  - location: "~/agents"
+    mountPoint: /mnt/agents
+    writable: true
+
+# Docker is installed during setup instead.
+containerd:
+  system: false
+  user: false
+
+# Block access to services on the Mac's localhost.
+networkOpts:
+  hostLoopback: false
