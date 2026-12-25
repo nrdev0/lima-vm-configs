@@ -12,6 +12,7 @@ $python\
 $character"""
 
 [hostname]
+ssh_only = false
 format = "[$hostname]($style) "
 style = "bright-black"
 

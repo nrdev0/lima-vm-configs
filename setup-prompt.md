@@ -101,7 +101,7 @@ test what the user will get.
 7. Confirm the user's login shell with `getent passwd`.
 8. Check for failed services with `systemctl --failed`.
 9. Check whether `/var/run/reboot-required` exists.
-10. Run `zsh -lic 'whence -w _zsh_autosuggest_start _zsh_highlight prompt_starship_precmd'`.
+10. Run `TERM=xterm-256color zsh -lic 'whence -w _zsh_autosuggest_start _zsh_highlight prompt_starship_precmd'`.
     It should list three functions and print no errors.
 11. Run `git status --short` in this repo. It should print nothing.
 

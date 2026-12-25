@@ -30,7 +30,7 @@ alias ..='cd ..'
 
 # Prompt. %x is this file, so the config is found next to it.
 export STARSHIP_CONFIG="${${(%):-%x}:A:h}/starship.toml"
-(( $+commands[starship] )) && eval "$(starship init zsh)"
+[[ $TERM != dumb ]] && (( $+commands[starship] )) && eval "$(starship init zsh)"
 
 # Typing help. Syntax highlighting must come last.
 for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
