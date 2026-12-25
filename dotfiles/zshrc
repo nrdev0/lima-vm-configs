@@ -29,6 +29,8 @@ alias ..='cd ..'
 [[ -t 0 ]] && (( $+commands[fzf] )) && source <(fzf --zsh)
 
 # Prompt. %x is this file, so the config is found next to it.
+# Shown next to the logo. Lima names the host lima-<VM name>.
+export VM_NAME="${HOST#lima-}"
 export STARSHIP_CONFIG="${${(%):-%x}:A:h}/starship.toml"
 [[ $TERM != dumb ]] && (( $+commands[starship] )) && eval "$(starship init zsh)"
 

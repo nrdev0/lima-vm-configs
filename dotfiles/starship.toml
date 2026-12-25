@@ -1,10 +1,12 @@
-# Starship's Tokyo Night preset (https://starship.rs/presets/tokyo-night), without
-# the jj_* sections, which Ubuntu's Starship does not support.
+# Starship's Tokyo Night preset (https://starship.rs/presets/tokyo-night), with the
+# VM name added and without the jj_* sections, which Ubuntu's Starship does not
+# support.
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
 [░▒▓](#a3aed2)\
 $os\
+${env_var.VM_NAME}\
 [](bg:#769ff0 fg:#a3aed2)\
 $directory\
 [](fg:#769ff0 bg:#394260)\
@@ -20,6 +22,10 @@ $php\
 $time\
 [ ](fg:#1d2230)\
 \n$character"""
+
+[env_var.VM_NAME]
+style = "bold bg:#a3aed2 fg:#090c0c"
+format = "[$env_value ]($style)"
 
 [directory]
 style = "fg:#e3e5e5 bg:#769ff0"

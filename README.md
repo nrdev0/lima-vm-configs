@@ -5,7 +5,7 @@ A general development VM for an Apple Silicon Mac, run with
 
 | File | Purpose |
 | --- | --- |
-| `dev.yaml` | Lima config: Ubuntu 26.04, 4 CPUs, 6 GiB memory, 100 GiB disk. |
+| `devbox.yaml` | Lima config: Ubuntu 26.04, 4 CPUs, 6 GiB memory, 100 GiB disk. |
 | `setup-prompt.md` | Tells the agent what to install and check inside the VM. |
 | `dotfiles/` | zsh and Starship prompt settings for the VM. |
 
@@ -20,7 +20,7 @@ softwareupdate --install-rosetta
 mkdir -p ~/agents/in ~/agents/out
 git clone https://github.com/nrdev0/lima-vm-configs.git
 cd lima-vm-configs
-limactl start --name=dev dev.yaml
+limactl start --name=devbox devbox.yaml
 ```
 
 If Lima asks, choose to proceed with the current configuration.
@@ -28,13 +28,13 @@ If Lima asks, choose to proceed with the current configuration.
 If you use Ghostty, run this from Ghostty so the VM recognizes it:
 
 ```bash
-infocmp -x xterm-ghostty | limactl shell dev tic -x -
+infocmp -x xterm-ghostty | limactl shell devbox tic -x -
 ```
 
 Then open a shell in the VM:
 
 ```bash
-limactl shell dev
+limactl shell devbox
 ```
 
 When you open a shell, ignore any "No such file or directory" message about a Mac folder.
@@ -60,7 +60,7 @@ open on the Mac.
 1. **On the Mac**, restart the VM so that Docker works without `sudo`:
 
    ```bash
-   limactl restart dev
+   limactl restart devbox
    ```
 
 2. **In the VM**, sign in to GitHub and set your Git identity:
@@ -111,13 +111,13 @@ Run these on the Mac.
 
 | Task | Command |
 | --- | --- |
-| Open a shell | `limactl shell dev` |
-| Start or stop | `limactl start dev` or `limactl stop dev` |
-| Change memory | `limactl stop dev`, then `limactl edit dev --memory 8` |
-| Delete the VM | `limactl delete dev` |
+| Open a shell | `limactl shell devbox` |
+| Start or stop | `limactl start devbox` or `limactl stop devbox` |
+| Change memory | `limactl stop devbox`, then `limactl edit devbox --memory 8` |
+| Delete the VM | `limactl delete devbox` |
 
 Web servers in the VM are available on the Mac at the same `localhost` port.
 The VM cannot reach services on the Mac's `localhost`.
 
-Lima copies `dev.yaml` when it creates the VM. Later changes to the file only
+Lima copies `devbox.yaml` when it creates the VM. Later changes to the file only
 affect new VMs.
