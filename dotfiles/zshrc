@@ -1,0 +1,39 @@
+# Loaded by interactive shells. ~/.zshrc in the VM sources this file.
+
+# History
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+
+# Completion: arrow-key menu, and lowercase also matches uppercase
+autoload -Uz compinit
+compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# Emacs-style keys, such as Ctrl+A and Ctrl+E
+bindkey -e
+
+# Aliases
+alias ls='ls --color=auto'
+alias ll='ls -lah'
+alias grep='grep --color=auto'
+alias gs='git status'
+alias gd='git diff'
+alias ..='cd ..'
+
+# Tools
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+# fzf's key bindings print warnings when there is no terminal.
+[[ -t 0 ]] && (( $+commands[fzf] )) && source <(fzf --zsh)
+
+# Prompt. %x is this file, so the config is found next to it.
+export STARSHIP_CONFIG="${${(%):-%x}:A:h}/starship.toml"
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+
+# Typing help. Syntax highlighting must come last.
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  [[ -r /usr/share/$plugin/$plugin.zsh ]] && source /usr/share/$plugin/$plugin.zsh
+done
+unset plugin

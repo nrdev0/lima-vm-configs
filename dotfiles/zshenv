@@ -1,0 +1,12 @@
+# Loaded by every zsh, including scripts and agent commands. Keep it small.
+typeset -U path PATH
+path=(
+  "$HOME/.local/bin"
+  "$HOME/.opencode/bin"
+  "$HOME/.local/share/mise/shims"
+  $path
+)
+export PATH
+
+# Ubuntu's /etc/zsh/zshrc would run compinit too. Ours runs in zshrc.
+skip_global_compinit=1

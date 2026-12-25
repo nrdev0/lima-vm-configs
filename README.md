@@ -7,6 +7,7 @@ A general development VM for an Apple Silicon Mac, run with
 | --- | --- |
 | `dev.yaml` | Lima config: Ubuntu 26.04, 4 CPUs, 6 GiB memory, 100 GiB disk. |
 | `setup-prompt.md` | Tells the agent what to install and check inside the VM. |
+| `dotfiles/` | zsh and Starship prompt settings for the VM. |
 
 ## Create the VM
 
@@ -86,6 +87,15 @@ Agents can change or delete anything in `~/agents`, so keep only copies there
 and no secrets.
 
 **Deleting the VM deletes `~/dev`.** Push your work first.
+
+## Shell settings
+
+`~/.zshrc` and `~/.zshenv` in the VM load the files in
+`~/dev/lima-vm-configs/dotfiles`, so keep this repo in that folder.
+
+To change a setting, edit the file in `dotfiles/`, or run `git pull` to get
+changes made elsewhere. Then run `exec zsh`. Put settings you don't want in the
+repo in `~/.zshrc`.
 
 ## Daily use
 

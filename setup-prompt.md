@@ -35,7 +35,8 @@ environment. You are running inside the VM as a regular user with passwordless
 ### Command-line tools
 
 - From Ubuntu: `build-essential`, `curl`, `fd-find`, `fzf`, `git`, `jq`,
-  `ripgrep`, `rsync`, `unzip`, `zip`, `zsh`.
+  `ripgrep`, `rsync`, `starship`, `unzip`, `zip`, `zsh`,
+  `zsh-autosuggestions`, `zsh-syntax-highlighting`.
 - `fd` works as a command. Ubuntu installs it as `fdfind`.
 - GitHub CLI (`gh`) from GitHub's official apt repository, because Ubuntu's
   version is old.
@@ -56,8 +57,23 @@ environment. You are running inside the VM as a regular user with passwordless
 ### Shell
 
 - `zsh` is the login shell.
-- `~/.zshrc` is short and has no plugin framework. It sets up history,
-  completion, a simple prompt with the Git branch, `mise`, and `fzf`.
+- The shell config is in this repo, in `dotfiles/`. Do not write your own, copy
+  it, symlink it, or edit it. If it has a problem, report it.
+- `~/.zshenv` contains this line:
+
+  ```zsh
+  [[ -r "$HOME/dev/lima-vm-configs/dotfiles/zshenv" ]] && source "$HOME/dev/lima-vm-configs/dotfiles/zshenv"
+  ```
+
+- `~/.zshrc` contains this line:
+
+  ```zsh
+  [[ -r "$HOME/dev/lima-vm-configs/dotfiles/zshrc" ]] && source "$HOME/dev/lima-vm-configs/dotfiles/zshrc"
+  ```
+
+- Keep any other lines in those two files. Lima and some installers add their
+  own. Do not add `mise`, `fzf`, or `starship` setup there, because the repo's
+  files already do it.
 - `opencode`, `mise`, `uv`, and `node` all work in a new `zsh` login shell.
   OpenCode is already installed in `~/.opencode/bin`.
 - Do not set `TERM` in any shell config.
@@ -85,6 +101,9 @@ test what the user will get.
 7. Confirm the user's login shell with `getent passwd`.
 8. Check for failed services with `systemctl --failed`.
 9. Check whether `/var/run/reboot-required` exists.
+10. Run `zsh -lic 'whence -w _zsh_autosuggest_start _zsh_highlight prompt_starship_precmd'`.
+    It should list three functions and print no errors.
+11. Run `git status --short` in this repo. It should print nothing.
 
 ## Report
 
