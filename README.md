@@ -57,11 +57,19 @@ open on the Mac.
 
 ## Finish
 
-1. **On the Mac**, restart the VM so that Docker works without `sudo`:
+1. **On the Mac**, set the VM's shell to `zsh` and restart it:
 
    ```bash
-   limactl restart devbox
+   limactl stop devbox
+   limactl edit devbox --set '.user.shell = "/usr/bin/zsh"'
+   limactl start devbox
    ```
+
+   If `edit` offers to start the VM, say yes and skip the last command.
+
+   `limactl shell` opens `bash` unless this is set, even though `zsh` is the
+   login shell. It can't go in `devbox.yaml`, because `zsh` is not installed when
+   Lima creates the VM. The restart also lets Docker work without `sudo`.
 
 2. **In the VM**, sign in to GitHub and set your Git identity:
 
