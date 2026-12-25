@@ -97,6 +97,9 @@ To change a setting, edit the file in `dotfiles/`, or run `git pull` to get
 changes made elsewhere. Then run `exec zsh`. Put settings you don't want in the
 repo in `~/.zshrc`.
 
+The prompt's symbols need a [Nerd Font](https://www.nerdfonts.com/). Ghostty has
+them built in. Other terminals need the font installed on the Mac.
+
 ## Daily use
 
 Run these on the Mac.
