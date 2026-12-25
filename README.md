@@ -15,6 +15,7 @@ Requires Lima 2.3 or later.
 **On the Mac:**
 
 ```bash
+softwareupdate --install-rosetta
 mkdir -p ~/agents/in ~/agents/out
 git clone https://github.com/nrdev0/lima-vm-configs.git
 cd lima-vm-configs
@@ -25,13 +26,13 @@ limactl shell dev
 If Lima asks, choose to proceed with the current configuration. When you open a
 shell, ignore any "No such file or directory" message about a Mac folder.
 
-**In the VM**, install OpenCode and get this repo:
+Lima installs OpenCode when it creates the VM. **In the VM**, get this repo and
+start OpenCode:
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
 git clone https://github.com/nrdev0/lima-vm-configs.git ~/dev/lima-vm-configs
 cd ~/dev/lima-vm-configs
-~/.opencode/bin/opencode
+opencode
 ```
 
 In OpenCode, use `/connect` to sign in. Then send:
@@ -59,9 +60,17 @@ open on the Mac.
 3. **In the VM**, sign in to GitHub and set your Git identity:
 
    ```bash
-   gh auth login
-   git config --global user.name "Your Name"
-   git config --global user.email "you@example.com"
+   gh auth login --hostname github.com --git-protocol https --web
+   gh auth setup-git
+   git config --global user.name "nrdev0"
+   git config --global user.email "37969350+nrdev0@users.noreply.github.com"
+   ```
+
+   `gh` shows a one-time code. Open the link on the Mac and enter the code.
+
+4. **In the VM**, check that Docker works without `sudo`:
+
+   ```bash
    docker run --rm hello-world
    ```
 

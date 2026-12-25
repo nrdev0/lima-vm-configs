@@ -2,6 +2,13 @@
 minimumLimaVersion: 2.3.0
 vmType: vz
 
+# Run Intel (amd64) programs and Docker images. ARM ones still run natively.
+vmOpts:
+  vz:
+    rosetta:
+      enabled: true
+      binfmt: true
+
 base: template:_images/ubuntu-26.04
 
 cpus: 4
@@ -22,3 +29,13 @@ containerd:
 # Block access to services on the Mac's localhost.
 networkOpts:
   hostLoopback: false
+
+# Install the agent that does the rest of the setup. This runs on every boot.
+provision:
+  - mode: user
+    script: |
+      #!/bin/bash
+      set -eu -o pipefail
+      if [ ! -x "$HOME/.opencode/bin/opencode" ]; then
+        curl -fsSL https://opencode.ai/v2/install | bash
+      fi

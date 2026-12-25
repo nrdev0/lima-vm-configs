@@ -59,6 +59,7 @@ environment. You are running inside the VM as a regular user with passwordless
 - `~/.zshrc` is short and has no plugin framework. It sets up history,
   completion, a simple prompt with the Git branch, `mise`, and `fzf`.
 - `opencode`, `mise`, `uv`, and `node` all work in a new `zsh` login shell.
+  OpenCode is already installed in `~/.opencode/bin`.
 - `~/.tmux.conf` turns on mouse support, true color, and a long scrollback.
 - Do not set `TERM` in any shell config.
 
@@ -77,12 +78,14 @@ test what the user will get.
    and `jq`.
 2. Run `sudo docker run --rm hello-world`. Your session does not have the new
    group yet, so `sudo` is expected here.
-3. Confirm that `docker` is enabled and that the user is in the `docker` group.
-4. Create, read, and delete a test file in `~/agents/out`.
-5. Run a one-line Python script with `uv run`.
-6. Confirm the user's login shell with `getent passwd`.
-7. Check for failed services with `systemctl --failed`.
-8. Check whether `/var/run/reboot-required` exists.
+3. Run `sudo docker run --rm --platform linux/amd64 alpine uname -m`. It should
+   print `x86_64`. Rosetta provides this, so do not install QEMU.
+4. Confirm that `docker` is enabled and that the user is in the `docker` group.
+5. Create, read, and delete a test file in `~/agents/out`.
+6. Run a one-line Python script with `uv run`.
+7. Confirm the user's login shell with `getent passwd`.
+8. Check for failed services with `systemctl --failed`.
+9. Check whether `/var/run/reboot-required` exists.
 
 ## Report
 
