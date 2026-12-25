@@ -15,8 +15,9 @@ cpus: 4
 memory: 6GiB
 disk: 100GiB
 
-# Lima's default home is /home/<user>.guest.
+# Lima's defaults are the Mac username and /home/<user>.guest.
 user:
+  name: nrdev0
   home: "/home/{{.User}}"
 
 # The only host folder the VM can see. Projects stay on the VM disk in ~/dev.
