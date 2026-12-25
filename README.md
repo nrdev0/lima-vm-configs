@@ -21,11 +21,23 @@ mkdir -p ~/agents/in ~/agents/out
 git clone https://github.com/nrdev0/lima-vm-configs.git
 cd lima-vm-configs
 limactl start --name=dev dev.yaml
+```
+
+If Lima asks, choose to proceed with the current configuration.
+
+If you use Ghostty, run this from Ghostty so the VM recognizes it:
+
+```bash
+infocmp -x xterm-ghostty | limactl shell dev tic -x -
+```
+
+Then open a shell in the VM:
+
+```bash
 limactl shell dev
 ```
 
-If Lima asks, choose to proceed with the current configuration. When you open a
-shell, ignore any "No such file or directory" message about a Mac folder.
+When you open a shell, ignore any "No such file or directory" message about a Mac folder.
 
 Lima installs OpenCode when it creates the VM. **In the VM**, get this repo and
 start OpenCode:
@@ -51,14 +63,7 @@ open on the Mac.
    limactl restart dev
    ```
 
-2. If you use Ghostty, run this **on the Mac**, from Ghostty, to copy its
-   terminal settings:
-
-   ```bash
-   infocmp -x xterm-ghostty | limactl shell dev tic -x -
-   ```
-
-3. **In the VM**, sign in to GitHub and set your Git identity:
+2. **In the VM**, sign in to GitHub and set your Git identity:
 
    ```bash
    gh auth login --hostname github.com --git-protocol https --web
@@ -69,7 +74,7 @@ open on the Mac.
 
    `gh` shows a one-time code. Open the link on the Mac and enter the code.
 
-4. **In the VM**, check that Docker works without `sudo`:
+3. **In the VM**, check that Docker works without `sudo`:
 
    ```bash
    docker run --rm hello-world
