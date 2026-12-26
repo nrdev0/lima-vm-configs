@@ -7,6 +7,7 @@ A general development VM for an Apple Silicon Mac, run with
 | --- | --- |
 | `devbox.yaml` | Lima config: Ubuntu 26.04, 4 CPUs, 6 GiB memory, 100 GiB disk. |
 | `setup-prompt.md` | Tells the agent what to install and check inside the VM. |
+| `rex-setup-prompt.md` | Optional. Tells the agent how to add a Rex server. |
 | `dotfiles/` | zsh and Starship prompt settings for the VM. |
 
 ## Create the VM
@@ -87,6 +88,87 @@ open on the Mac.
    ```bash
    docker run --rm hello-world
    ```
+
+## Optional: Rex server
+
+[Rex](https://www.superlogical.com/rex/docs) is a terminal for the Mac that keeps
+its sessions on a server. With the server in the VM, your terminals keep running
+when you close the Mac app. OpenCode can also use Rex to open tabs, run commands,
+and read your other Rex terminals.
+
+Finish the main setup first. Then, **in the VM**, start OpenCode in this repo and
+send:
+
+> Follow rex-setup-prompt.md.
+
+The agent writes its results to `~/agents/out/rex-setup-report.md`.
+
+### Connect from the Mac
+
+1. Install [Rex for Mac](https://www.superlogical.com/rex/download).
+
+2. Add this line to the top of `~/.ssh/config`. Create the file if you don't have
+   one. It lets SSH find the VM even if Lima changes its port:
+
+   ```
+   Include ~/.lima/*/ssh.config
+   ```
+
+3. Check that SSH can find Rex in the VM:
+
+   ```bash
+   ssh lima-devbox rex version
+   ```
+
+4. In Rex, choose **Add Remote Host…** and enter `ssh://lima-devbox`.
+
+5. In a Rex terminal in the VM, start OpenCode as shown below and ask it to open a
+   pane beside you. This checks that it can use Rex.
+
+This works only from this Mac, because Lima's SSH port is not open to other
+devices.
+
+### Use OpenCode in Rex
+
+In a Rex terminal, start OpenCode with its own server:
+
+```bash
+opencode --standalone
+```
+
+Plain `opencode` runs commands through a shared background service, which can't
+tell which Rex terminal you are in. It can still use Rex, but you may need to name
+the session, such as "open a tab in `my-session`".
+
+With `--standalone`, closing the OpenCode window may stop any work in progress.
+Closing the Rex app on the Mac does not.
+
+### Restart, update, or remove
+
+Stopping the VM or the Rex server ends the programs running in Rex. Your tabs and
+folders come back, but OpenCode does not reopen by itself.
+
+Rex does not update automatically. To update it, run this **in the VM**:
+
+```bash
+sudo apt update && sudo apt install --only-upgrade rex
+```
+
+The running server stays on the old version until you restart it, which ends the
+programs running in Rex:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user restart rex.service
+```
+
+To remove Rex, run this **in the VM**:
+
+```bash
+rex skill remove
+rex server uninstall
+sudo apt remove rex
+```
 
 ## Folders
 
